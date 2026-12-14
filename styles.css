@@ -53,7 +53,13 @@ body {
   color: var(--ink-dark);
 }
 
-/* Mobile-first full-width stage; centered 450px card on desktop (>= 768px) */
+html.js-ready,
+html.js-ready body {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Mobile-first full-width stage; centered 540px card on desktop (>= 768px) */
 .invitation-stage {
   position: relative;
   width: 100%;
@@ -63,20 +69,69 @@ body {
   overflow-x: clip;
 }
 
+.js-ready .invitation-stage {
+  height: 100dvh;
+  overflow: hidden;
+}
+
 /* =====================================================
-   SHARED SCENE STRUCTURE & WATERCOLOR TEXTURES
+   SHARED SCENE STRUCTURE & VEILED TRANSITION STAGE
    ===================================================== */
 .scene {
   position: relative;
   width: 100%;
-  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
   background-color: var(--bg-card);
   overflow: hidden;
   border-bottom: 1px solid rgba(61, 91, 112, 0.07);
+}
+
+.js-ready .scene {
+  position: absolute;
+  inset: 0;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  border-bottom: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.985);
+  z-index: 1;
+  transition: opacity 0.36s ease-out,
+    transform 0.42s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.42s;
+}
+
+.js-ready .scene::-webkit-scrollbar {
+  display: none;
+}
+
+.js-ready .scene.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transform: scale(0.982);
+  z-index: 2;
+  transition: opacity 0.34s ease-out,
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s linear 0.4s;
+}
+
+.js-ready .scene.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 3;
+  transition: opacity 0.56s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+    transform 0.64s cubic-bezier(0.16, 1, 0.3, 1) 0.06s,
+    visibility 0s linear 0s;
 }
 
 .scene:last-of-type {
@@ -129,6 +184,11 @@ body {
   user-select: none;
   z-index: 4;
   height: auto;
+  transition: opacity 0.58s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
+}
+
+.js-ready .scene:not(.is-active) .floral {
+  opacity: 0;
 }
 
 .floral-scene-top {
@@ -140,7 +200,7 @@ body {
 }
 
 .floral-scene-bottom {
-  bottom: -12px;
+  bottom: 0;
   left: 50%;
   width: 96%;
   transform: translateX(-50%);
@@ -218,13 +278,14 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
    SCENE 1: COVER ARCH
    ===================================================== */
 .scene-cover {
-  padding: 24px 8px 24px;
+  padding: 14px 8px;
 }
 
 .cover-composition {
   position: relative;
   width: 100%;
-  min-height: min(90svh, 810px);
+  min-height: min(88dvh, 780px);
+  margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -243,15 +304,15 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .cover-arch {
   position: relative;
   width: 88%;
-  min-height: min(78svh, 690px);
-  margin-top: 44px;
-  margin-bottom: 42px;
+  min-height: min(74dvh, 660px);
+  margin-top: 38px;
+  margin-bottom: 36px;
   background: linear-gradient(175deg, #436278 0%, var(--arch-slate) 55%, var(--arch-slate-dark) 100%);
   border-radius: 999px 999px 10px 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 100px 14px 148px;
+  padding: 88px 14px 134px;
   box-shadow: 0 18px 40px rgba(47, 73, 91, 0.18);
   z-index: 3;
   transition: opacity 0.68s cubic-bezier(0.16, 1, 0.3, 1),
@@ -412,7 +473,10 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 .btn-icon-down,
 .btn-icon-up,
-.btn-icon {
+.btn-icon,
+.btn-open-invitation svg,
+.btn-outline-pill svg {
+  pointer-events: none;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -524,27 +588,64 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   z-index: 3;
   width: 100%;
   max-width: 100%;
+  margin: auto 0;
   text-align: center;
   padding: 132px 22px 136px;
+  transition: opacity 0.54s cubic-bezier(0.16, 1, 0.3, 1) 0.14s,
+    transform 0.62s cubic-bezier(0.16, 1, 0.3, 1) 0.14s;
+}
+
+.js-ready .scene:not(.is-active) .scene-body {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.js-ready .invitation-stage[data-direction="backward"] .scene:not(.is-active) .scene-body {
+  transform: translateY(-12px);
+}
+
+.js-ready .scene.is-active .scene-body {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .scene-body-akad {
-  padding-top: 146px;
-  padding-bottom: 168px;
+  padding-top: 132px;
+  padding-bottom: 146px;
+}
+
+.scene-body-akad .intro-copy {
+  margin-bottom: 12px;
+}
+
+.scene-body-akad .couple-block {
+  margin-bottom: 14px;
+}
+
+.scene-body-akad .script-amp {
+  margin: 4px 0 2px;
+}
+
+.scene-body-akad .event-title {
+  margin-bottom: 4px;
+}
+
+.scene-body-akad .event-datetime {
+  margin-bottom: 8px;
 }
 
 .scene-body-resepsi {
-  padding-top: 128px;
-  padding-bottom: 168px;
+  padding-top: 118px;
+  padding-bottom: 148px;
 }
 
 .scene-body-quotes {
-  min-height: 100svh;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: 136px;
-  padding-bottom: 172px;
+  padding-top: 128px;
+  padding-bottom: 158px;
 }
 
 .bismillah {
@@ -863,7 +964,12 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 }
 
 .fab-btn svg {
+  pointer-events: none;
   transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fab-btn svg[hidden] {
+  display: none;
 }
 
 .fab-btn:hover,
@@ -894,6 +1000,13 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 .fab-btn[aria-pressed="true"]:hover {
   background: var(--arch-slate-dark);
+}
+
+.fab-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+  pointer-events: none;
+  box-shadow: none;
 }
 
 @keyframes pulseRing {
@@ -960,23 +1073,32 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   }
 
   .cover-arch {
-    min-height: min(80svh, 720px);
-    padding: 108px 18px 172px;
+    min-height: min(78dvh, 700px);
+    padding: 102px 18px 162px;
   }
 
   .scene-body-akad {
-    padding-top: 166px;
-    padding-bottom: 204px;
+    padding-top: 162px;
+    padding-bottom: 196px;
+  }
+
+  .scene-body-akad .bride-name,
+  .scene-body-akad .groom-name {
+    font-size: 2.45rem;
+  }
+
+  .scene-body-akad .event-title {
+    font-size: 2.5rem;
   }
 
   .scene-body-resepsi {
-    padding-top: 136px;
-    padding-bottom: 204px;
+    padding-top: 132px;
+    padding-bottom: 188px;
   }
 
   .scene-body-quotes {
-    padding-top: 144px;
-    padding-bottom: 208px;
+    padding-top: 138px;
+    padding-bottom: 192px;
   }
 
   .floral-scene-top,
@@ -1016,6 +1138,20 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   #btnToggleMusic[aria-pressed="true"]::after {
     animation: none;
     display: none;
+  }
+  .js-ready .scene,
+  .js-ready .scene.is-active,
+  .js-ready .scene.is-leaving,
+  .js-ready .scene .scene-body,
+  .js-ready .scene.is-active .scene-body,
+  .js-ready .scene .floral {
+    transform: none;
+    transition: opacity 0.2s ease, visibility 0s linear 0s;
+    transition-delay: 0s !important;
+  }
+  .js-ready .scene:not(.is-active),
+  .js-ready .scene.is-leaving {
+    transition: opacity 0.16s ease, visibility 0s linear 0.16s;
   }
   .js-ready .scene-cover:not(.is-visible) .cover-arch,
   .js-ready .scene-cover:not(.is-visible) .reveal,

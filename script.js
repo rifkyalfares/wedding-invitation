@@ -1,14 +1,18 @@
 (() => {
+  const stage = document.getElementById('stage');
   const scenes = Array.from(document.querySelectorAll('.scene'));
   const dots = Array.from(document.querySelectorAll('.slide-dot'));
   const btnOpenInvitation = document.getElementById('btnOpenInvitation');
   const btnBackToTop = document.getElementById('btnBackToTop');
+  const btnPrevScene = document.getElementById('btnPrevScene');
+  const btnNextScene = document.getElementById('btnNextScene');
   const btnSaveCalendar = document.getElementById('btnSaveCalendar');
   const btnAutoTour = document.getElementById('btnAutoTour');
   const btnToggleMusic = document.getElementById('btnToggleMusic');
   const toastEl = document.getElementById('toast');
 
   let currentSceneIndex = 0;
+  let leaveTimer = null;
   let toastTimer = null;
   let toastHideTimer = null;
 
@@ -44,42 +48,70 @@
   }
 
   /* -----------------------------------------------------
-   * Entrance Reveal & Active Slide Dot Tracking
+   * No-Scroll Scene Deck & Veiled Crossfade Transitions
    * --------------------------------------------------- */
-  function setActiveDot(index) {
-    currentSceneIndex = index;
+  function updateControlsState(index) {
     dots.forEach((dot, i) => {
-      dot.classList.toggle('is-active', i === index);
+      const active = i === index;
+      dot.classList.toggle('is-active', active);
+      if (active) {
+        dot.setAttribute('aria-current', 'step');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
+    if (btnPrevScene) btnPrevScene.disabled = index === 0;
+    if (btnNextScene) btnNextScene.disabled = index === scenes.length - 1;
   }
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-inview', entry.isIntersecting);
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            const idx = scenes.indexOf(entry.target);
-            if (idx !== -1 && entry.intersectionRatio >= 0.45) {
-              setActiveDot(idx);
-            }
-          }
-        });
-      },
-      { threshold: [0.05, 0.48] }
-    );
+  function goToScene(idOrIndex, { immediate = false } = {}) {
+    const target =
+      typeof idOrIndex === 'number'
+        ? scenes[idOrIndex]
+        : document.getElementById(idOrIndex);
+    if (!target) return;
 
-    scenes.forEach((scene) => observer.observe(scene));
-  } else {
+    const nextIndex = scenes.indexOf(target);
+    if (nextIndex === -1) return;
+
+    if (!immediate && nextIndex === currentSceneIndex && target.classList.contains('is-active')) {
+      return;
+    }
+
+    const prevScene = scenes[currentSceneIndex];
+    const direction = nextIndex >= currentSceneIndex ? 'forward' : 'backward';
+    if (stage) {
+      stage.dataset.direction = direction;
+    }
+
+    clearTimeout(leaveTimer);
     scenes.forEach((scene) => {
-      scene.classList.add('is-visible', 'is-inview');
+      if (scene !== target) {
+        scene.classList.remove('is-active', 'is-inview', 'is-leaving');
+      }
+    });
+
+    if (!immediate && prevScene && prevScene !== target) {
+      prevScene.classList.add('is-leaving');
+      leaveTimer = setTimeout(() => {
+        prevScene.classList.remove('is-leaving');
+      }, 420);
+    }
+
+    currentSceneIndex = nextIndex;
+    updateControlsState(nextIndex);
+
+    target.scrollTop = 0;
+    target.classList.add('is-inview', 'is-active');
+    requestAnimationFrame(() => {
+      target.classList.add('is-visible');
     });
   }
 
-  // Trigger the authored cover arch entrance after first paint
+  // Initialize deck at Scene 1 (#cover) with authored entrance
   if (scenes[0]) {
-    scenes[0].classList.add('is-inview');
+    updateControlsState(0);
+    scenes[0].classList.add('is-inview', 'is-active');
     requestAnimationFrame(() => {
       scenes[0].classList.add('is-visible');
     });
@@ -89,40 +121,137 @@
     document.body.classList.toggle('is-tab-hidden', document.hidden);
   });
 
-  function scrollToScene(idOrIndex) {
-    const target =
-      typeof idOrIndex === 'number'
-        ? scenes[idOrIndex]
-        : document.getElementById(idOrIndex);
-    if (target) {
-      const idx = scenes.indexOf(target);
-      if (idx !== -1) setActiveDot(idx);
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   dots.forEach((dot) => {
     dot.addEventListener('click', () => {
       stopAutoTour();
-      scrollToScene(dot.dataset.target);
+      goToScene(dot.dataset.target);
     });
   });
+
+  if (btnPrevScene) {
+    btnPrevScene.addEventListener('click', () => {
+      stopAutoTour();
+      if (currentSceneIndex > 0) {
+        goToScene(currentSceneIndex - 1);
+      }
+    });
+  }
+
+  if (btnNextScene) {
+    btnNextScene.addEventListener('click', () => {
+      stopAutoTour();
+      if (currentSceneIndex < scenes.length - 1) {
+        goToScene(currentSceneIndex + 1);
+      }
+    });
+  }
 
   if (btnOpenInvitation) {
     btnOpenInvitation.addEventListener('click', () => {
       if (!musicPlaying && !userMutedMusic) {
         startMusic();
       }
-      scrollToScene('akad');
+      goToScene('akad');
     });
   }
 
   if (btnBackToTop) {
     btnBackToTop.addEventListener('click', () => {
       stopAutoTour();
-      scrollToScene('cover');
+      goToScene('cover');
     });
   }
+
+  /* -----------------------------------------------------
+   * Wheel, Touch Swipe & Keyboard Scene Navigation
+   * --------------------------------------------------- */
+  let wheelLockUntil = 0;
+
+  function canSceneScrollInternally(scene, deltaY) {
+    if (!scene || scene.scrollHeight <= scene.clientHeight + 4) return false;
+    if (deltaY > 0) {
+      return scene.scrollTop + scene.clientHeight < scene.scrollHeight - 4;
+    }
+    return scene.scrollTop > 4;
+  }
+
+  window.addEventListener(
+    'wheel',
+    (e) => {
+      if (Math.abs(e.deltaY) < 18) return;
+      const activeScene = scenes[currentSceneIndex];
+      if (canSceneScrollInternally(activeScene, e.deltaY)) return;
+
+      const now = Date.now();
+      if (now < wheelLockUntil) return;
+      wheelLockUntil = now + 680;
+
+      stopAutoTour();
+      if (e.deltaY > 0 && currentSceneIndex < scenes.length - 1) {
+        goToScene(currentSceneIndex + 1);
+      } else if (e.deltaY < 0 && currentSceneIndex > 0) {
+        goToScene(currentSceneIndex - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  window.addEventListener(
+    'touchstart',
+    (e) => {
+      stopAutoTour();
+      if (e.touches.length === 1) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  window.addEventListener(
+    'touchend',
+    (e) => {
+      if (e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dy) < 46 || Math.abs(dy) < Math.abs(dx) * 1.15) return;
+
+      const deltaY = -dy; // swipe up => next (positive)
+      const activeScene = scenes[currentSceneIndex];
+      if (canSceneScrollInternally(activeScene, deltaY)) return;
+
+      if (deltaY > 0 && currentSceneIndex < scenes.length - 1) {
+        goToScene(currentSceneIndex + 1);
+      } else if (deltaY < 0 && currentSceneIndex > 0) {
+        goToScene(currentSceneIndex - 1);
+      }
+    },
+    { passive: true }
+  );
+
+  document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      stopAutoTour();
+      if (currentSceneIndex < scenes.length - 1) goToScene(currentSceneIndex + 1);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      stopAutoTour();
+      if (currentSceneIndex > 0) goToScene(currentSceneIndex - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      stopAutoTour();
+      goToScene(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      stopAutoTour();
+      goToScene(scenes.length - 1);
+    }
+  });
 
   /* -----------------------------------------------------
    * Gentle Synthesized Romantic Piano Loop (Web Audio API)
@@ -246,7 +375,7 @@
     }
     autoTourTimer = setInterval(() => {
       const nextIndex = (currentSceneIndex + 1) % scenes.length;
-      scrollToScene(nextIndex);
+      goToScene(nextIndex);
     }, 6500);
   }
 
@@ -259,11 +388,6 @@
       }
     });
   }
-
-  // Pause auto-tour immediately on manual wheel or touch interaction
-  ['wheel', 'touchstart'].forEach((evt) => {
-    window.addEventListener(evt, () => stopAutoTour(), { passive: true });
-  });
 
   /* -----------------------------------------------------
    * Save Calendar (.ics download)

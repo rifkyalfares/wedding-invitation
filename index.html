@@ -17,14 +17,6 @@
 <body>
   <main class="invitation-stage" id="stage" aria-label="Undangan Pernikahan Sherlyn dan Robby">
 
-    <!-- Right-edge vertical slide indicator -->
-    <nav class="slide-dots" aria-label="Navigasi Halaman Undangan">
-      <button type="button" class="slide-dot is-active" data-target="cover" aria-label="Sampul Undangan" title="Sampul"></button>
-      <button type="button" class="slide-dot" data-target="akad" aria-label="Mempelai dan Akad Nikah" title="Akad Nikah"></button>
-      <button type="button" class="slide-dot" data-target="resepsi" aria-label="Resepsi Pernikahan" title="Resepsi"></button>
-      <button type="button" class="slide-dot" data-target="quotes" aria-label="Wedding Quotes" title="Wedding Quotes"></button>
-    </nav>
-
     <!-- =====================================================
          SCENE 1: COVER
          ===================================================== -->
@@ -273,42 +265,75 @@
         aria-hidden="true"
       />
     </section>
-
-    <!-- Floating Utility Bar -->
-    <div class="floating-controls" aria-label="Kontrol Undangan">
-      <button
-        type="button"
-        class="fab-btn"
-        id="btnAutoTour"
-        aria-label="Putar Tur Otomatis"
-        aria-pressed="false"
-        title="Putar Otomatis"
-      >
-        <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <polygon points="6 4 20 12 6 20 6 4" />
-        </svg>
-        <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
-          <rect x="6" y="4" width="4" height="16" rx="1" />
-          <rect x="14" y="4" width="4" height="16" rx="1" />
-        </svg>
-      </button>
-
-      <button
-        type="button"
-        class="fab-btn"
-        id="btnToggleMusic"
-        aria-label="Putar Musik Latar"
-        aria-pressed="false"
-        title="Musik Latar"
-      >
-        <svg class="icon-music" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M9 18V5l12-2v13" />
-          <circle cx="6" cy="18" r="3" />
-          <circle cx="18" cy="16" r="3" />
-        </svg>
-      </button>
-    </div>
   </main>
+
+  <!-- Right-edge vertical slide indicator -->
+  <nav class="slide-dots" aria-label="Navigasi Halaman Undangan">
+    <button type="button" class="slide-dot is-active" data-target="cover" aria-label="Sampul Undangan" title="Sampul"></button>
+    <button type="button" class="slide-dot" data-target="akad" aria-label="Mempelai dan Akad Nikah" title="Akad Nikah"></button>
+    <button type="button" class="slide-dot" data-target="resepsi" aria-label="Resepsi Pernikahan" title="Resepsi"></button>
+    <button type="button" class="slide-dot" data-target="quotes" aria-label="Wedding Quotes" title="Wedding Quotes"></button>
+  </nav>
+
+  <!-- Floating Utility Bar -->
+  <div class="floating-controls" aria-label="Kontrol Undangan">
+    <button
+      type="button"
+      class="fab-btn"
+      id="btnPrevScene"
+      aria-label="Halaman Sebelumnya"
+      title="Sebelumnya"
+      disabled
+    >
+      <svg class="btn-icon-prev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 18 9 12 15 6" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="fab-btn"
+      id="btnNextScene"
+      aria-label="Halaman Berikutnya"
+      title="Berikutnya"
+    >
+      <svg class="btn-icon-next" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="9 18 15 12 9 6" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="fab-btn"
+      id="btnAutoTour"
+      aria-label="Putar Tur Otomatis"
+      aria-pressed="false"
+      title="Putar Otomatis"
+    >
+      <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </svg>
+      <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+        <rect x="6" y="4" width="4" height="16" rx="1" />
+        <rect x="14" y="4" width="4" height="16" rx="1" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      class="fab-btn"
+      id="btnToggleMusic"
+      aria-label="Putar Musik Latar"
+      aria-pressed="false"
+      title="Musik Latar"
+    >
+      <svg class="icon-music" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18V5l12-2v13" />
+        <circle cx="6" cy="18" r="3" />
+        <circle cx="18" cy="16" r="3" />
+      </svg>
+    </button>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
