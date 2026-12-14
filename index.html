@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Pernikahan — Sherlyn &amp; Robby</title>
+  <script>document.documentElement.classList.add('js-ready');</script>
+  <meta name="description" content="Undangan Pernikahan Sherlyn Agatha Monica &amp; Robby Hermawan — Minggu, 12 Januari 2024" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allura&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Parisienne&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="invitation-stage" id="stage" aria-label="Undangan Pernikahan Sherlyn dan Robby">
+
+    <!-- Right-edge vertical slide indicator -->
+    <nav class="slide-dots" aria-label="Navigasi Halaman Undangan">
+      <button type="button" class="slide-dot is-active" data-target="cover" aria-label="Sampul Undangan" title="Sampul"></button>
+      <button type="button" class="slide-dot" data-target="akad" aria-label="Mempelai dan Akad Nikah" title="Akad Nikah"></button>
+      <button type="button" class="slide-dot" data-target="resepsi" aria-label="Resepsi Pernikahan" title="Resepsi"></button>
+      <button type="button" class="slide-dot" data-target="quotes" aria-label="Wedding Quotes" title="Wedding Quotes"></button>
+    </nav>
+
+    <!-- =====================================================
+         SCENE 1: COVER
+         ===================================================== -->
+    <section class="scene scene-cover" id="cover" aria-label="Sampul Undangan">
+      <div class="watercolor-wash watercolor-wash-tr" aria-hidden="true"></div>
+      <div class="watercolor-wash watercolor-wash-bl" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <div class="cover-composition">
+        <img
+          src="assets/floral-top-center.png"
+          alt=""
+          class="floral floral-cover-top breeze-slow"
+          aria-hidden="true"
+        />
+
+        <div class="cover-arch">
+          <div class="arch-content">
+            <p class="cover-subtitle reveal" style="--delay: 0.08s">UNDANGAN PERNIKAHAN</p>
+
+            <h1 class="cover-names reveal" style="--delay: 0.2s">
+              <span class="name-line">Sherlyn</span>
+              <span class="name-amp">&amp;</span>
+              <span class="name-line">Robby</span>
+            </h1>
+
+            <p class="cover-invite-copy reveal" style="--delay: 0.34s">
+              MENGUNDANG ANDA UNTUK TURUT SERTA HADIR<br />
+              DI ACARA PERNIKAHAN KAMI, PADA :
+            </p>
+
+            <div class="date-lockup reveal" style="--delay: 0.46s" aria-label="Minggu, 12 Januari 2024, pukul 10.00 WIB">
+              <span class="date-month">JANUARI</span>
+              <div class="date-middle-row">
+                <span class="date-side">MINGGU</span>
+                <span class="date-day">12</span>
+                <span class="date-side">10.00 WIB</span>
+              </div>
+              <span class="date-year">2024</span>
+            </div>
+
+            <div class="guest-greeting" id="guestGreeting" hidden>
+              <span class="guest-label">Kepada Yth. Bapak/Ibu/Saudara/i</span>
+              <span class="guest-name" id="guestName"></span>
+            </div>
+
+            <button type="button" class="btn-open-invitation reveal" id="btnOpenInvitation" style="--delay: 0.34s">
+              <span>Buka Undangan</span>
+              <svg class="btn-icon-down" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M19 12l-7 7-7-7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <img
+          src="assets/floral-bottom-wide.png"
+          alt=""
+          class="floral floral-cover-bottom breeze-gentle"
+          aria-hidden="true"
+        />
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SCENE 2: MEMPELAI & AKAD NIKAH
+         ===================================================== -->
+    <section class="scene scene-akad" id="akad" aria-label="Mempelai dan Akad Nikah">
+      <div class="scene-photo-wrap photo-arch-wrap" aria-hidden="true">
+        <img src="assets/couple-arch.png" alt="" class="scene-photo photo-arch" />
+        <div class="photo-scrim photo-scrim-arch"></div>
+      </div>
+      <div class="watercolor-wash watercolor-wash-tr" aria-hidden="true"></div>
+      <div class="watercolor-wash watercolor-wash-bl" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <img
+        src="assets/floral-top-center.png"
+        alt=""
+        class="floral floral-scene-top breeze-slow"
+        aria-hidden="true"
+      />
+
+      <div class="scene-body scene-body-akad">
+        <p class="bismillah reveal" style="--delay: 0.05s">Bismillahirrahmanirrahim</p>
+
+        <p class="intro-copy reveal" style="--delay: 0.14s">
+          Dengan memohon Ridho dan Rahmat Allah SWT,<br />
+          kami bermaksud mengundang Bapak/Ibu/Saudara/i<br />
+          untuk menghadiri acara pernikahan kami,
+        </p>
+
+        <div class="couple-block reveal" style="--delay: 0.24s">
+          <h2 class="script-heading bride-name">Sherlyn Agatha Monica</h2>
+          <p class="parents-copy">Putri dari Bapak Ilham &amp; Ibu Dewi</p>
+
+          <span class="script-amp" aria-hidden="true">&amp;</span>
+
+          <h2 class="script-heading groom-name">Robby Hermawan</h2>
+          <p class="parents-copy">Putra dari Bapak Rohim &amp; Ibu Sinta</p>
+        </div>
+
+        <div class="event-block reveal" style="--delay: 0.36s">
+          <p class="event-lead">Yang akan dilaksanakan :</p>
+          <h3 class="script-heading event-title">Akad Nikah</h3>
+          <p class="event-datetime">
+            Minggu, 12 Januari 2024<br />
+            Jam : 08.00 WIB
+          </p>
+          <p class="venue-label">KEDIAMAN MEMPELAI WANITA</p>
+          <p class="venue-address">
+            Jl. Raya Sine - Ngawi<br />
+            RT.02/RW.10, Kec. Sine, Kab. Ngawi
+          </p>
+        </div>
+      </div>
+
+      <img
+        src="assets/floral-bottom-wide.png"
+        alt=""
+        class="floral floral-scene-bottom breeze-gentle"
+        aria-hidden="true"
+      />
+    </section>
+
+    <!-- =====================================================
+         SCENE 3: RESEPSI PERNIKAHAN
+         ===================================================== -->
+    <section class="scene scene-resepsi" id="resepsi" aria-label="Resepsi Pernikahan">
+      <div class="scene-photo-wrap photo-stools-wrap" aria-hidden="true">
+        <img src="assets/couple-stools.png" alt="" class="scene-photo photo-stools" />
+        <div class="photo-scrim photo-scrim-stools"></div>
+      </div>
+      <div class="watercolor-wash watercolor-wash-tr" aria-hidden="true"></div>
+      <div class="watercolor-wash watercolor-wash-bl" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <img src="assets/floral-corner.png" alt="" class="floral floral-corner-tl breeze-corner-left" aria-hidden="true" />
+      <img src="assets/floral-corner.png" alt="" class="floral floral-corner-tr breeze-corner-right" aria-hidden="true" />
+
+      <div class="scene-body scene-body-resepsi">
+        <div class="event-block reveal" style="--delay: 0.08s">
+          <h2 class="script-heading event-title event-title-lg">Resepsi Pernikahan</h2>
+          <p class="event-datetime">
+            Minggu, 12 Januari 2024<br />
+            Jam : 10.00 WIB
+          </p>
+          <p class="venue-label">KEDIAMAN MEMPELAI WANITA</p>
+          <p class="venue-address">
+            Jl. Raya Sine, RT.02/RW.10<br />
+            Kec. Sine, Kab. Ngawi, Jawa Timur
+          </p>
+
+          <div class="action-pill-row">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Kec.+Sine,+Kab.+Ngawi,+Jawa+Timur"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-pill"
+            >
+              <svg class="btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>Lihat Peta</span>
+            </a>
+            <button type="button" class="btn-outline-pill" id="btnSaveCalendar">
+              <svg class="btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Simpan Tanggal</span>
+            </button>
+          </div>
+        </div>
+
+        <p class="closing-copy reveal" style="--delay: 0.22s">
+          Merupakan suatu kehormatan dan kebahagiaan<br />
+          bagi kami apabila Bapak/Ibu/Saudara/i<br />
+          berkenan hadir dan memberikan<br />
+          do'a restunya untuk keberkahan pernikahan kami.<br />
+          Atas do'a dan restunya kami ucapkan terimakasih.
+        </p>
+
+        <div class="signature-block reveal" style="--delay: 0.34s">
+          <p class="signature-lead">Kami yang berbahagia,</p>
+          <p class="signature-couple">SHERLYN &amp; ROBBY</p>
+          <p class="signature-families">
+            Kel. Besar Bapak Ilham &amp; Ibu Dewi<br />
+            Kel. Besar Bapak Rohim &amp; Ibu Sinta
+          </p>
+        </div>
+      </div>
+
+      <img
+        src="assets/floral-bottom-wide.png"
+        alt=""
+        class="floral floral-scene-bottom breeze-gentle"
+        aria-hidden="true"
+      />
+    </section>
+
+    <!-- =====================================================
+         SCENE 4: WEDDING QUOTES
+         ===================================================== -->
+    <section class="scene scene-quotes" id="quotes" aria-label="Wedding Quotes">
+      <div class="scene-photo-wrap photo-floor-wrap" aria-hidden="true">
+        <img src="assets/couple-floor.png" alt="" class="scene-photo photo-floor" />
+        <div class="photo-scrim photo-scrim-floor"></div>
+      </div>
+      <div class="watercolor-wash watercolor-wash-tr" aria-hidden="true"></div>
+      <div class="watercolor-wash watercolor-wash-bl" aria-hidden="true"></div>
+      <div class="paper-grain" aria-hidden="true"></div>
+
+      <img src="assets/floral-corner.png" alt="" class="floral floral-corner-tl breeze-corner-left" aria-hidden="true" />
+      <img src="assets/floral-corner.png" alt="" class="floral floral-corner-tr breeze-corner-right" aria-hidden="true" />
+
+      <div class="scene-body scene-body-quotes">
+        <div class="quotes-content reveal" style="--delay: 0.1s">
+          <h2 class="script-heading quotes-title">Wedding Quotes</h2>
+          <div class="quotes-divider" aria-hidden="true"></div>
+
+          <blockquote class="quotes-text">
+            “Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sungguh, pada yang demikian itu benar-benar terdapat tanda-tanda (kebesaran Allah)”
+          </blockquote>
+
+          <p class="quotes-citation">Q.S Ar - Rum : 21</p>
+        </div>
+
+        <div class="quotes-actions reveal" style="--delay: 0.24s">
+          <button type="button" class="btn-outline-pill" id="btnBackToTop">
+            <svg class="btn-icon-up" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+            <span>Kembali ke Atas</span>
+          </button>
+        </div>
+      </div>
+
+      <img
+        src="assets/floral-bottom-wide.png"
+        alt=""
+        class="floral floral-scene-bottom breeze-gentle"
+        aria-hidden="true"
+      />
+    </section>
+
+    <!-- Floating Utility Bar -->
+    <div class="floating-controls" aria-label="Kontrol Undangan">
+      <button
+        type="button"
+        class="fab-btn"
+        id="btnAutoTour"
+        aria-label="Putar Tur Otomatis"
+        aria-pressed="false"
+        title="Putar Otomatis"
+      >
+        <svg class="icon-play" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <polygon points="6 4 20 12 6 20 6 4" />
+        </svg>
+        <svg class="icon-pause" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+          <rect x="6" y="4" width="4" height="16" rx="1" />
+          <rect x="14" y="4" width="4" height="16" rx="1" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="fab-btn"
+        id="btnToggleMusic"
+        aria-label="Putar Musik Latar"
+        aria-pressed="false"
+        title="Musik Latar"
+      >
+        <svg class="icon-music" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+      </button>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
