@@ -397,15 +397,15 @@
       const icsLines = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
-        'PRODID:-//Sherlyn & Robby Wedding//ID',
+        'PRODID:-//Eko & Ayu Wedding//ID',
         'BEGIN:VEVENT',
-        'UID:sherlyn-robby-20240112@undangan.local',
-        'DTSTAMP:20240101T000000Z',
-        'DTSTART:20240112T010000Z',
-        'DTEND:20240112T070000Z',
-        'SUMMARY:Pernikahan Sherlyn & Robby',
-        'DESCRIPTION:Akad Nikah (08.00 WIB) & Resepsi Pernikahan (10.00 WIB) - Sherlyn Agatha Monica & Robby Hermawan',
-        'LOCATION:Kediaman Mempelai Wanita, Jl. Raya Sine RT.02/RW.10, Kec. Sine, Kab. Ngawi, Jawa Timur',
+        'UID:eko-ayu-20270101@undangan.local',
+        'DTSTAMP:20261214T000000Z',
+        'DTSTART:20270101T010000Z',
+        'DTEND:20270101T070000Z',
+        'SUMMARY:Pernikahan Eko & Ayu',
+        'DESCRIPTION:Akad Nikah (08.00 WIB) & Resepsi Pernikahan (10.00 WIB) - Eko Haryanto & Sri Tuti Rahayu',
+        'LOCATION:Blok Kartadara RT/RW 068/012, Kel. Cigadung, Kec. Subang, Kab. Subang',
         'END:VEVENT',
         'END:VCALENDAR',
       ].join('\r\n');
@@ -414,7 +414,7 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'Pernikahan-Sherlyn-Robby.ics';
+      link.download = 'Pernikahan-Eko-Ayu.ics';
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
