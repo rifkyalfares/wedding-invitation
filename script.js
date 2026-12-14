@@ -422,4 +422,53 @@
       showToast('Jadwal acara siap disimpan ke kalender.');
     });
   }
+
+  /* -----------------------------------------------------
+   * Copy Bank Account Number (Transfer Kado)
+   * --------------------------------------------------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise((resolve, reject) => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        resolve();
+      } catch (err) {
+        reject(err);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    });
+  }
+
+  document.querySelectorAll('.btn-copy-rek').forEach((btn) => {
+    let resetTimer = null;
+    btn.addEventListener('click', () => {
+      const rek = btn.dataset.rek;
+      const bank = btn.dataset.bank || 'Rekening';
+      if (!rek) return;
+      copyText(rek)
+        .then(() => {
+          const label = btn.querySelector('span');
+          if (label) label.textContent = 'Tersalin';
+          btn.classList.add('is-copied');
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            if (label) label.textContent = 'Salin No. Rek';
+            btn.classList.remove('is-copied');
+          }, 1800);
+          showToast(`Nomor rekening ${bank} berhasil disalin.`);
+        })
+        .catch(() => {
+          showToast('Gagal menyalin nomor rekening.');
+        });
+    });
+  });
 })();
