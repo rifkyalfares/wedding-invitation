@@ -95,7 +95,7 @@
       prevScene.classList.add('is-leaving');
       leaveTimer = setTimeout(() => {
         prevScene.classList.remove('is-leaving');
-      }, 420);
+      }, 920);
     }
 
     currentSceneIndex = nextIndex;
@@ -184,7 +184,7 @@
 
       const now = Date.now();
       if (now < wheelLockUntil) return;
-      wheelLockUntil = now + 680;
+      wheelLockUntil = now + 1050;
 
       stopAutoTour();
       if (e.deltaY > 0 && currentSceneIndex < scenes.length - 1) {
@@ -376,7 +376,7 @@
     autoTourTimer = setInterval(() => {
       const nextIndex = (currentSceneIndex + 1) % scenes.length;
       goToScene(nextIndex);
-    }, 6500);
+    }, 7500);
   }
 
   if (btnAutoTour) {
