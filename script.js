@@ -208,18 +208,41 @@
     );
   }
 
-  document.addEventListener(
+  let wheelSum = 0;
+  let wheelResetTimer = null;
+
+  window.addEventListener(
     'wheel',
     (e) => {
       const unitScale = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? window.innerHeight : 1;
       const dy = e.deltaY * unitScale;
-      if (Math.abs(dy) < 8) return;
-      if (!scrollViewport) {
-        e.preventDefault();
-        stepSceneByDelta(dy);
+      if (dy === 0) return;
+
+      e.preventDefault();
+
+      const now = Date.now();
+      if (now < navLockUntil) {
+        wheelSum = 0;
+        return;
+      }
+
+      // Reset accumulator if wheel direction reverses or pauses briefly
+      if ((wheelSum > 0 && dy < 0) || (wheelSum < 0 && dy > 0)) {
+        wheelSum = 0;
+      }
+      wheelSum += dy;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        wheelSum = 0;
+      }, 180);
+
+      if (Math.abs(wheelSum) >= 16) {
+        const directionDelta = wheelSum;
+        wheelSum = 0;
+        stepSceneByDelta(directionDelta);
       }
     },
-    { passive: false }
+    { capture: true, passive: false }
   );
 
   let touchStartX = 0;
