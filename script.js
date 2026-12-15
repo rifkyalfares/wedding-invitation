@@ -1,4 +1,5 @@
 (() => {
+  const scrollViewport = document.getElementById('scrollViewport');
   const stage = document.getElementById('stage');
   const scenes = Array.from(document.querySelectorAll('.scene'));
   const dots = Array.from(document.querySelectorAll('.slide-dot'));
@@ -163,25 +164,59 @@
   }
 
   /* -----------------------------------------------------
-   * Wheel, Touch Swipe & Keyboard Scene Navigation
+   * Native Scroll-Sensor, Wheel, Swipe & Keyboard Navigation
    * --------------------------------------------------- */
-  let wheelLockUntil = 0;
+  let navLockUntil = 0;
+
+  function stepSceneByDelta(directionDelta) {
+    const now = Date.now();
+    if (now < navLockUntil) return;
+    navLockUntil = now + 1000;
+
+    stopAutoTour();
+    if (directionDelta > 0 && currentSceneIndex < scenes.length - 1) {
+      goToScene(currentSceneIndex + 1);
+    } else if (directionDelta < 0 && currentSceneIndex > 0) {
+      goToScene(currentSceneIndex - 1);
+    }
+  }
+
+  if (scrollViewport) {
+    const REST_SCROLL_TOP = 500;
+    let isResettingScroll = false;
+
+    const recenterScroll = () => {
+      isResettingScroll = true;
+      scrollViewport.scrollTop = REST_SCROLL_TOP;
+      requestAnimationFrame(() => {
+        isResettingScroll = false;
+      });
+    };
+
+    recenterScroll();
+
+    scrollViewport.addEventListener(
+      'scroll',
+      () => {
+        if (isResettingScroll) return;
+        const delta = scrollViewport.scrollTop - REST_SCROLL_TOP;
+        if (Math.abs(delta) < 6) return;
+        recenterScroll();
+        stepSceneByDelta(delta);
+      },
+      { passive: true }
+    );
+  }
 
   document.addEventListener(
     'wheel',
     (e) => {
-      if (Math.abs(e.deltaY) < 18) return;
-      e.preventDefault();
-
-      const now = Date.now();
-      if (now < wheelLockUntil) return;
-      wheelLockUntil = now + 1050;
-
-      stopAutoTour();
-      if (e.deltaY > 0 && currentSceneIndex < scenes.length - 1) {
-        goToScene(currentSceneIndex + 1);
-      } else if (e.deltaY < 0 && currentSceneIndex > 0) {
-        goToScene(currentSceneIndex - 1);
+      const unitScale = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? window.innerHeight : 1;
+      const dy = e.deltaY * unitScale;
+      if (Math.abs(dy) < 8) return;
+      if (!scrollViewport) {
+        e.preventDefault();
+        stepSceneByDelta(dy);
       }
     },
     { passive: false }
@@ -208,14 +243,9 @@
       if (e.changedTouches.length !== 1) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dy) < 46 || Math.abs(dy) < Math.abs(dx) * 1.15) return;
+      if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx) * 1.15) return;
 
-      const deltaY = -dy; // swipe up => next (positive)
-      if (deltaY > 0 && currentSceneIndex < scenes.length - 1) {
-        goToScene(currentSceneIndex + 1);
-      } else if (deltaY < 0 && currentSceneIndex > 0) {
-        goToScene(currentSceneIndex - 1);
-      }
+      stepSceneByDelta(-dy); // swipe up => next (positive)
     },
     { passive: true }
   );

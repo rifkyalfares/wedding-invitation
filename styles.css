@@ -60,6 +60,31 @@ html.js-ready body {
   overscroll-behavior: none;
 }
 
+.scroll-sensor {
+  display: none;
+}
+
+.js-ready .scroll-viewport {
+  position: fixed;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  overscroll-behavior: none;
+  background: radial-gradient(circle at 20% 15%, #f6f9f7 0%, var(--bg-page) 55%, #e2ebe8 100%);
+}
+
+.js-ready .scroll-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.js-ready .scroll-sensor {
+  display: block;
+  height: calc(100dvh + 1000px);
+  width: 100%;
+  pointer-events: none;
+}
+
 /* Mobile-first full-width stage; centered 540px card on desktop (>= 768px) */
 .invitation-stage {
   position: relative;
@@ -71,8 +96,12 @@ html.js-ready body {
 }
 
 .js-ready .invitation-stage {
+  position: fixed;
+  inset: 0;
+  margin: 0 auto;
   height: 100dvh;
   overflow: hidden;
+  z-index: 2;
 }
 
 /* =====================================================
