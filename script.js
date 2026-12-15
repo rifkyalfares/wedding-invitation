@@ -167,20 +167,11 @@
    * --------------------------------------------------- */
   let wheelLockUntil = 0;
 
-  function canSceneScrollInternally(scene, deltaY) {
-    if (!scene || scene.scrollHeight <= scene.clientHeight + 4) return false;
-    if (deltaY > 0) {
-      return scene.scrollTop + scene.clientHeight < scene.scrollHeight - 4;
-    }
-    return scene.scrollTop > 4;
-  }
-
-  window.addEventListener(
+  document.addEventListener(
     'wheel',
     (e) => {
       if (Math.abs(e.deltaY) < 18) return;
-      const activeScene = scenes[currentSceneIndex];
-      if (canSceneScrollInternally(activeScene, e.deltaY)) return;
+      e.preventDefault();
 
       const now = Date.now();
       if (now < wheelLockUntil) return;
@@ -193,7 +184,7 @@
         goToScene(currentSceneIndex - 1);
       }
     },
-    { passive: true }
+    { passive: false }
   );
 
   let touchStartX = 0;
@@ -220,9 +211,6 @@
       if (Math.abs(dy) < 46 || Math.abs(dy) < Math.abs(dx) * 1.15) return;
 
       const deltaY = -dy; // swipe up => next (positive)
-      const activeScene = scenes[currentSceneIndex];
-      if (canSceneScrollInternally(activeScene, deltaY)) return;
-
       if (deltaY > 0 && currentSceneIndex < scenes.length - 1) {
         goToScene(currentSceneIndex + 1);
       } else if (deltaY < 0 && currentSceneIndex > 0) {
