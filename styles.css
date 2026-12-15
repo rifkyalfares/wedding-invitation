@@ -12,7 +12,7 @@
   --ink-muted: #4d5b63;
 
   --font-cover-script: 'Niconne', 'Brush Script MT', cursive;
-  --font-script: 'Allura', 'Niconne', cursive;
+  --font-script: 'Niconne', 'Brush Script MT', cursive;
   --font-serif: 'Times New Roman', 'PT Serif', Times, Georgia, serif;
   --font-display: 'Times New Roman', 'PT Serif', Times, Georgia, serif;
 
@@ -218,7 +218,7 @@ html.js-ready body {
 .floral-scene-top {
   top: -6px;
   left: 50%;
-  width: min(56%, 31dvh);
+  width: min(50%, 24dvh);
   transform: translateX(-50%);
   transform-origin: top center;
 }
@@ -226,7 +226,7 @@ html.js-ready body {
 .floral-scene-bottom {
   bottom: 0;
   left: 50%;
-  width: min(94%, 49dvh);
+  width: min(88%, 42dvh);
   transform: translateX(-50%);
   transform-origin: bottom center;
 }
@@ -234,14 +234,14 @@ html.js-ready body {
 .floral-corner-tl {
   top: -10px;
   left: -10px;
-  width: min(41%, 24dvh);
+  width: min(36%, 20dvh);
   transform-origin: top left;
 }
 
 .floral-corner-tr {
   top: -10px;
   right: -10px;
-  width: min(41%, 24dvh);
+  width: min(36%, 20dvh);
   transform: scaleX(-1);
   transform-origin: center;
 }
@@ -321,23 +321,23 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .floral-cover-top {
   top: 0;
   left: 50%;
-  width: min(60%, 34dvh);
+  width: min(56%, 27dvh);
   transform: translateX(-50%);
   z-index: 5;
 }
 
 .cover-arch {
   position: relative;
-  width: 88%;
-  min-height: clamp(460px, 78dvh, 690px);
-  margin-top: clamp(22px, 4dvh, 38px);
-  margin-bottom: clamp(22px, 4dvh, 36px);
+  width: min(86%, calc(100% - 44px));
+  min-height: min(690px, calc(100dvh - clamp(40px, 7.5dvh, 74px)));
+  margin-top: clamp(16px, 3.2dvh, 38px);
+  margin-bottom: clamp(16px, 3.2dvh, 36px);
   background: linear-gradient(175deg, #436278 0%, var(--arch-slate) 55%, var(--arch-slate-dark) 100%);
   border-radius: 999px 999px 10px 10px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(68px, 10.5dvh, 98px) 14px clamp(98px, 16.5dvh, 148px);
+  padding: clamp(74px, 12.8dvh, 102px) 14px clamp(88px, 16.5dvh, 148px);
   box-shadow: 0 18px 40px rgba(47, 73, 91, 0.18);
   z-index: 3;
   transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
@@ -359,13 +359,13 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 .cover-subtitle {
   font-family: var(--font-display);
-  font-size: clamp(0.72rem, 1.4dvh, 0.8125rem);
+  font-size: clamp(0.62rem, min(2.4vw, 1.35dvh), 0.8125rem);
   font-weight: 400;
   letter-spacing: 0.08em;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #f7fafc;
   text-wrap: balance;
-  margin-bottom: clamp(10px, 2.2dvh, 22px);
+  margin-bottom: clamp(6px, 1.8dvh, 22px);
 }
 
 .cover-names {
@@ -375,38 +375,38 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   font-family: var(--font-cover-script);
   font-weight: 400;
   color: var(--gold-script);
-  line-height: 1.04;
+  line-height: 1.02;
   text-shadow: 0 2px 12px rgba(20, 34, 44, 0.24);
   text-wrap: balance;
-  margin-bottom: clamp(12px, 2.5dvh, 24px);
+  margin-bottom: clamp(6px, 2dvh, 24px);
 }
 
 .cover-names .name-line {
-  font-size: clamp(2.15rem, min(10vw, 5.4dvh), 3.25rem);
+  font-size: clamp(1.85rem, min(9.2vw, 4.8dvh), 3.25rem);
 }
 
 .cover-names .name-amp {
-  font-size: clamp(1.55rem, min(7.5vw, 4dvh), 2.4rem);
-  margin: clamp(1px, 0.4dvh, 4px) 0;
+  font-size: clamp(1.35rem, min(6.8vw, 3.5dvh), 2.4rem);
+  margin: clamp(0px, 0.35dvh, 4px) 0;
 }
 
 .cover-invite-copy {
   font-family: var(--font-serif);
-  font-size: clamp(0.66rem, min(2.35vw, 1.55dvh), 0.8125rem);
+  font-size: clamp(0.62rem, min(2.35vw, 1.45dvh), 0.8125rem);
   font-weight: 400;
-  letter-spacing: 0.055em;
-  line-height: 1.55;
+  letter-spacing: 0.045em;
+  line-height: 1.48;
   color: rgba(247, 250, 252, 0.96);
   text-wrap: balance;
-  margin-bottom: clamp(12px, 2.4dvh, 22px);
+  margin-bottom: clamp(8px, 2dvh, 22px);
 }
 
 .date-lockup {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(4px, 0.9dvh, 8px);
-  margin-bottom: clamp(14px, 2.8dvh, 26px);
+  gap: clamp(2px, 0.7dvh, 8px);
+  margin-bottom: clamp(8px, 2.2dvh, 26px);
   color: #f7fafc;
   font-variant-numeric: lining-nums;
 }
@@ -414,7 +414,7 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .date-month,
 .date-year {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
+  font-size: clamp(0.76rem, min(2.8vw, 1.55dvh), 0.9rem);
   font-weight: 400;
   letter-spacing: 0.1em;
 }
@@ -423,33 +423,33 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 16px;
-  width: 88%;
-  max-width: 310px;
+  gap: clamp(8px, 3vw, 16px);
+  width: min(94%, 310px);
 }
 
 .date-side {
   font-family: var(--font-serif);
-  font-size: 0.8125rem;
+  font-size: clamp(0.68rem, 2.65vw, 0.8125rem);
   font-weight: 400;
-  letter-spacing: 0.07em;
-  padding: 6px 4px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  padding: 5px 2px;
   border-top: 1px solid rgba(255, 255, 255, 0.45);
   border-bottom: 1px solid rgba(255, 255, 255, 0.45);
 }
 
 .date-day {
   font-family: var(--font-serif);
-  font-size: 2.45rem;
+  font-size: clamp(1.95rem, min(8.5vw, 4.2dvh), 2.45rem);
   font-weight: 400;
   line-height: 1;
   padding: 0 4px;
 }
 
 .guest-greeting {
-  margin: 0 auto 18px;
-  padding: 8px 14px;
-  max-width: 240px;
+  margin: 0 auto clamp(8px, 1.8dvh, 18px);
+  padding: clamp(5px, 1dvh, 8px) 12px;
+  max-width: min(240px, 88%);
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(235, 212, 142, 0.35);
@@ -457,14 +457,14 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 .guest-label {
   display: block;
-  font-size: 0.72rem;
+  font-size: clamp(0.64rem, 1.25dvh, 0.72rem);
   letter-spacing: 0.04em;
   color: rgba(247, 250, 252, 0.82);
 }
 
 .guest-name {
   display: block;
-  font-size: 1rem;
+  font-size: clamp(0.84rem, min(3.6vw, 1.65dvh), 1rem);
   font-weight: 600;
   color: var(--gold-script);
   margin-top: 2px;
@@ -474,13 +474,13 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 22px;
+  padding: clamp(7px, 1.3dvh, 10px) clamp(16px, 4.5vw, 22px);
   border-radius: 999px;
   border: 1px solid rgba(235, 212, 142, 0.68);
   background: rgba(244, 249, 245, 0.12);
   color: #f7fafc;
   font-family: var(--font-serif);
-  font-size: 0.9375rem;
+  font-size: clamp(0.8rem, min(3.2vw, 1.65dvh), 0.9375rem);
   font-weight: 600;
   letter-spacing: 0.05em;
   cursor: pointer;
@@ -529,7 +529,7 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .floral-cover-bottom {
   bottom: 0;
   left: 50%;
-  width: min(96%, 56dvh);
+  width: min(92%, 44dvh);
   transform: translateX(-50%);
   z-index: 5;
 }
@@ -623,7 +623,7 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   max-width: 100%;
   margin: auto 0;
   text-align: center;
-  padding: 132px 22px 136px;
+  padding: 112px clamp(24px, 7vw, 30px) 118px;
   transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1) 0.26s,
     transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.26s;
 }
@@ -648,88 +648,123 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 }
 
 .scene-body-akad {
-  padding-top: clamp(98px, 15.5dvh, 152px);
-  padding-bottom: clamp(120px, 19.5dvh, 192px);
+  padding-top: clamp(78px, 13.8dvh, 142px);
+  padding-bottom: clamp(92px, 16.5dvh, 178px);
 }
 
 .scene-body-akad .bismillah {
-  font-size: clamp(0.95rem, 1.8dvh, 1.0625rem);
-  margin-bottom: clamp(2px, 0.7dvh, 10px);
+  font-size: clamp(0.84rem, min(3.4vw, 1.65dvh), 1.0625rem);
+  margin-bottom: clamp(2px, 0.6dvh, 10px);
 }
 
 .scene-body-akad .intro-copy {
-  font-size: clamp(0.85rem, 1.68dvh, 1rem);
+  font-size: clamp(0.76rem, min(3.1vw, 1.52dvh), 0.98rem);
   line-height: 1.38;
-  margin-bottom: clamp(4px, 1.1dvh, 14px);
+  max-width: 38ch;
+  margin: 0 auto clamp(4px, 1dvh, 14px);
 }
 
 .scene-body-akad .couple-block {
-  margin-bottom: clamp(6px, 1.2dvh, 16px);
+  margin-bottom: clamp(4px, 1dvh, 16px);
 }
 
 .scene-body-akad .bride-name,
 .scene-body-akad .groom-name {
-  font-size: clamp(1.85rem, min(8.2vw, 4.3dvh), 2.45rem);
+  font-size: clamp(1.55rem, min(7.6vw, 3.8dvh), 2.45rem);
 }
 
 .scene-body-akad .parents-copy {
-  font-size: clamp(0.84rem, 1.65dvh, 0.9375rem);
+  font-size: clamp(0.74rem, min(3vw, 1.48dvh), 0.9375rem);
 }
 
 .scene-body-akad .script-amp {
-  font-size: clamp(1.45rem, 3.1dvh, 2rem);
-  margin: clamp(2px, 0.45dvh, 5px) 0;
+  font-size: clamp(1.25rem, 2.7dvh, 2rem);
+  margin: clamp(1px, 0.35dvh, 5px) 0;
 }
 
 .scene-body-akad .event-lead {
-  font-size: clamp(0.84rem, 1.65dvh, 0.9375rem);
-  margin-bottom: clamp(2px, 0.5dvh, 6px);
+  font-size: clamp(0.74rem, min(3vw, 1.48dvh), 0.9375rem);
+  margin-bottom: clamp(1px, 0.4dvh, 6px);
 }
 
 .scene-body-akad .event-title {
-  font-size: clamp(1.9rem, min(8.5vw, 4.4dvh), 2.5rem);
-  margin-bottom: clamp(2px, 0.5dvh, 6px);
+  font-size: clamp(1.6rem, min(7.8vw, 3.9dvh), 2.5rem);
+  margin-bottom: clamp(1px, 0.4dvh, 6px);
 }
 
 .scene-body-akad .event-datetime {
-  font-size: clamp(0.92rem, 1.85dvh, 1.0625rem);
-  margin-bottom: clamp(4px, 0.9dvh, 9px);
+  font-size: clamp(0.82rem, min(3.3vw, 1.65dvh), 1.0625rem);
+  line-height: 1.4;
+  margin-bottom: clamp(3px, 0.7dvh, 9px);
+}
+
+.scene-body-akad .venue-label {
+  font-size: clamp(0.7rem, min(2.6vw, 1.3dvh), 0.8125rem);
+  margin-bottom: 2px;
 }
 
 .scene-body-akad .venue-address {
-  font-size: clamp(0.875rem, 1.72dvh, 1rem);
-  line-height: 1.46;
+  font-size: clamp(0.76rem, min(3.1vw, 1.52dvh), 1rem);
+  line-height: 1.42;
 }
 
 .scene-body-resepsi {
-  padding-top: clamp(92px, 14.5dvh, 132px);
-  padding-bottom: clamp(132px, 21dvh, 188px);
+  padding-top: clamp(64px, 11.5dvh, 128px);
+  padding-bottom: clamp(92px, 16.5dvh, 178px);
 }
 
 .scene-body-resepsi .event-title-lg {
-  font-size: clamp(1.95rem, min(8.8vw, 4.6dvh), 2.75rem);
-  margin-bottom: clamp(4px, 1dvh, 12px);
+  font-size: clamp(1.65rem, min(8vw, 4.1dvh), 2.75rem);
+  margin-bottom: clamp(2px, 0.8dvh, 12px);
+}
+
+.scene-body-resepsi .event-datetime {
+  font-size: clamp(0.84rem, min(3.4vw, 1.68dvh), 1.0625rem);
+  line-height: 1.4;
+  margin-bottom: clamp(4px, 0.9dvh, 10px);
+}
+
+.scene-body-resepsi .venue-label {
+  font-size: clamp(0.7rem, min(2.6vw, 1.3dvh), 0.8125rem);
+  margin-bottom: 2px;
+}
+
+.scene-body-resepsi .venue-address {
+  font-size: clamp(0.78rem, min(3.1vw, 1.54dvh), 1rem);
+  line-height: 1.42;
 }
 
 .scene-body-resepsi .closing-copy {
-  font-size: clamp(0.875rem, 1.72dvh, 1rem);
-  line-height: 1.5;
-  margin-bottom: clamp(10px, 2dvh, 20px);
+  font-size: clamp(0.76rem, min(3.1vw, 1.52dvh), 1rem);
+  line-height: 1.46;
+  max-width: 40ch;
+  margin: 0 auto clamp(8px, 1.7dvh, 20px);
 }
 
 .scene-body-resepsi .action-pill-row {
-  margin-top: clamp(10px, 1.8dvh, 16px);
-  margin-bottom: clamp(12px, 2.2dvh, 22px);
+  gap: clamp(6px, 2vw, 10px);
+  margin-top: clamp(8px, 1.5dvh, 16px);
+  margin-bottom: clamp(10px, 1.9dvh, 22px);
+}
+
+.scene-body-resepsi .signature-lead {
+  font-size: clamp(0.74rem, min(3vw, 1.48dvh), 0.9375rem);
+  margin-bottom: clamp(3px, 0.7dvh, 8px);
+}
+
+.scene-body-resepsi .signature-couple {
+  font-size: clamp(0.88rem, min(3.5vw, 1.75dvh), 1.0625rem);
+  margin-bottom: clamp(2px, 0.6dvh, 6px);
+}
+
+.scene-body-resepsi .signature-families {
+  font-size: clamp(0.72rem, min(2.9vw, 1.45dvh), 0.9375rem);
+  line-height: 1.45;
 }
 
 .scene-body-quotes {
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: clamp(96px, 15dvh, 138px);
-  padding-bottom: clamp(136px, 21.5dvh, 192px);
+  padding-top: clamp(64px, 11.5dvh, 134px);
+  padding-bottom: clamp(96px, 17.5dvh, 182px);
 }
 
 .bismillah {
@@ -836,13 +871,14 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 8px 16px;
+  gap: clamp(5px, 1.5vw, 7px);
+  padding: clamp(6px, 1.1dvh, 8px) clamp(11px, 3.2vw, 16px);
   border-radius: 999px;
   font-family: var(--font-serif);
-  font-size: 0.88rem;
+  font-size: clamp(0.76rem, min(3vw, 1.5dvh), 0.88rem);
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -912,32 +948,32 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 /* Scene 4 Quotes */
 .quotes-content {
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .quotes-title {
-  font-size: var(--text-script-lg);
-  margin-bottom: 10px;
+  font-size: clamp(1.65rem, min(8vw, 4.1dvh), 2.75rem);
+  margin-bottom: clamp(6px, 1.2dvh, 10px);
 }
 
 .quotes-divider {
   width: 120px;
   height: 1px;
-  margin: 0 auto 24px;
+  margin: 0 auto clamp(12px, 2.4dvh, 24px);
   background: rgba(61, 91, 112, 0.35);
 }
 
 .quotes-text {
-  font-size: 1.04rem;
-  line-height: 1.7;
+  font-size: clamp(0.82rem, min(3.35vw, 1.72dvh), 1.04rem);
+  line-height: 1.58;
   color: var(--ink-dark);
-  max-width: min(92%, 52ch);
+  max-width: min(94%, 52ch);
   text-wrap: pretty;
-  margin: 0 auto 22px;
+  margin: 0 auto clamp(10px, 2.2dvh, 22px);
 }
 
 .quotes-citation {
-  font-size: var(--text-body);
+  font-size: clamp(0.82rem, min(3.3vw, 1.65dvh), var(--text-body));
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--ink-dark);
@@ -949,43 +985,43 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   justify-content: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 32px;
+  margin-top: clamp(14px, 3dvh, 32px);
 }
 
 /* Scene 4 Transfer Kado */
 .scene-body-kado {
-  padding-top: clamp(92px, 14.5dvh, 134px);
-  padding-bottom: clamp(132px, 21dvh, 194px);
+  padding-top: clamp(64px, 11.5dvh, 130px);
+  padding-bottom: clamp(92px, 16.5dvh, 178px);
 }
 
 .kado-title {
-  font-size: clamp(1.95rem, min(8.8vw, 4.6dvh), 2.75rem);
-  margin-bottom: clamp(4px, 0.9dvh, 8px);
+  font-size: clamp(1.65rem, min(8vw, 4.1dvh), 2.75rem);
+  margin-bottom: clamp(2px, 0.7dvh, 8px);
 }
 
 .kado-intro {
-  font-size: clamp(0.84rem, 1.65dvh, var(--text-meta));
-  line-height: 1.5;
+  font-size: clamp(0.75rem, min(3vw, 1.5dvh), var(--text-meta));
+  line-height: 1.46;
   color: var(--ink-body);
-  max-width: min(92%, 44ch);
+  max-width: min(94%, 44ch);
   text-wrap: balance;
-  margin: 0 auto clamp(12px, 2.2dvh, 20px);
+  margin: 0 auto clamp(8px, 1.8dvh, 20px);
 }
 
 .gift-cards {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1.6dvh, 16px);
+  gap: clamp(8px, 1.5dvh, 16px);
   width: 100%;
-  max-width: 340px;
+  max-width: min(340px, 100%);
   margin: 0 auto;
 }
 
 .gift-card {
   width: 100%;
-  padding: clamp(11px, 1.9dvh, 18px) 20px;
-  border-radius: 16px;
+  padding: clamp(9px, 1.6dvh, 18px) 16px;
+  border-radius: 14px;
   border: 1px solid rgba(61, 91, 112, 0.24);
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(4px);
@@ -997,28 +1033,28 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 
 .gift-bank {
   font-family: var(--font-display);
-  font-size: var(--text-label);
+  font-size: clamp(0.68rem, 1.3dvh, var(--text-label));
   font-weight: 600;
   letter-spacing: 0.14em;
   color: var(--arch-slate);
-  margin-bottom: 6px;
+  margin-bottom: clamp(2px, 0.5dvh, 6px);
 }
 
 .gift-number {
   font-family: var(--font-serif);
-  font-size: 1.375rem;
+  font-size: clamp(1.08rem, min(4.5vw, 2.2dvh), 1.375rem);
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--ink-dark);
   font-variant-numeric: tabular-nums lining-nums;
   line-height: 1.25;
-  margin-bottom: 4px;
+  margin-bottom: 2px;
 }
 
 .gift-holder {
-  font-size: var(--text-meta);
+  font-size: clamp(0.76rem, min(3vw, 1.5dvh), var(--text-meta));
   color: var(--ink-muted);
-  margin-bottom: 12px;
+  margin-bottom: clamp(6px, 1.2dvh, 12px);
 }
 
 .btn-copy-rek.is-copied {
@@ -1060,17 +1096,17 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .slide-dots {
   position: fixed;
   top: 50%;
-  right: 12px;
+  right: 8px;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
   z-index: 30;
 }
 
 .slide-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 999px;
   border: 1px solid rgba(61, 91, 112, 0.55);
   background: rgba(244, 249, 245, 0.75);
@@ -1082,26 +1118,26 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 }
 
 .slide-dot.is-active {
-  height: 22px;
+  height: 20px;
   background: var(--arch-slate);
   border-color: var(--arch-slate);
 }
 
 .floating-controls {
   position: fixed;
-  bottom: 16px;
-  right: 14px;
+  bottom: clamp(10px, 2dvh, 16px);
+  right: clamp(10px, 2.5vw, 14px);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: clamp(6px, 1.5vw, 8px);
   z-index: 35;
 }
 
 .fab-btn {
   position: relative;
-  height: 36px;
-  min-width: 36px;
-  padding: 0 10px;
+  height: clamp(32px, 5dvh, 36px);
+  min-width: clamp(32px, 5dvh, 36px);
+  padding: 0 9px;
   border-radius: 999px;
   border: 1px solid rgba(61, 91, 112, 0.32);
   background: rgba(244, 249, 245, 0.86);
@@ -1218,6 +1254,14 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   display: none;
 }
 
+@media (max-height: 500px) {
+  .js-ready .scene.is-active {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
 @media (min-width: 768px) {
   .invitation-stage {
     max-width: 540px;
@@ -1232,8 +1276,18 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   }
 
   .cover-arch {
+    width: 88%;
     min-height: clamp(500px, 78dvh, 700px);
     padding: clamp(74px, 11dvh, 102px) 18px clamp(112px, 17.5dvh, 162px);
+  }
+
+  .slide-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .slide-dot.is-active {
+    height: 22px;
   }
 
   .scene-body-akad,

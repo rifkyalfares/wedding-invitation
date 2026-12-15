@@ -208,6 +208,18 @@
     );
   }
 
+  function canSceneScrollVertically(deltaY) {
+    const activeScene = scenes[currentSceneIndex];
+    if (!activeScene) return false;
+    const maxScroll = activeScene.scrollHeight - activeScene.clientHeight;
+    if (maxScroll <= 2) return false;
+    const style = window.getComputedStyle(activeScene);
+    if (style.overflowY !== 'auto' && style.overflowY !== 'scroll') return false;
+    if (deltaY > 0 && activeScene.scrollTop < maxScroll - 2) return true;
+    if (deltaY < 0 && activeScene.scrollTop > 2) return true;
+    return false;
+  }
+
   let wheelSum = 0;
   let wheelResetTimer = null;
 
@@ -217,6 +229,11 @@
       const unitScale = e.deltaMode === 1 ? 24 : e.deltaMode === 2 ? window.innerHeight : 1;
       const dy = e.deltaY * unitScale;
       if (dy === 0) return;
+
+      if (canSceneScrollVertically(dy)) {
+        wheelSum = 0;
+        return;
+      }
 
       e.preventDefault();
 
@@ -247,6 +264,7 @@
 
   let touchStartX = 0;
   let touchStartY = 0;
+  let touchStartScrollTop = 0;
 
   window.addEventListener(
     'touchstart',
@@ -255,6 +273,8 @@
       if (e.touches.length === 1) {
         touchStartX = e.touches[0].clientX;
         touchStartY = e.touches[0].clientY;
+        const activeScene = scenes[currentSceneIndex];
+        touchStartScrollTop = activeScene ? activeScene.scrollTop : 0;
       }
     },
     { passive: true }
@@ -267,6 +287,14 @@
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx) * 1.15) return;
+
+      const activeScene = scenes[currentSceneIndex];
+      if (activeScene && Math.abs(activeScene.scrollTop - touchStartScrollTop) > 4) {
+        return;
+      }
+      if (canSceneScrollVertically(-dy)) {
+        return;
+      }
 
       stepSceneByDelta(-dy); // swipe up => next (positive)
     },
