@@ -11,10 +11,10 @@
   --ink-body: #36434b;
   --ink-muted: #4d5b63;
 
-  --font-cover-script: 'Parisienne', 'Brush Script MT', cursive;
-  --font-script: 'Allura', 'Parisienne', cursive;
-  --font-serif: 'Crimson Text', Georgia, 'Times New Roman', serif;
-  --font-display: 'Crimson Text', Georgia, 'Times New Roman', serif;
+  --font-cover-script: 'Niconne', 'Brush Script MT', cursive;
+  --font-script: 'Allura', 'Niconne', cursive;
+  --font-serif: 'Times New Roman', 'PT Serif', Times, Georgia, serif;
+  --font-display: 'Times New Roman', 'PT Serif', Times, Georgia, serif;
 
   --text-body: 1rem;
   --text-meta: 0.9375rem;
@@ -335,8 +335,8 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
 .cover-subtitle {
   font-family: var(--font-display);
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 400;
+  letter-spacing: 0.08em;
   line-height: 1.5;
   color: #f7fafc;
   text-wrap: balance;
@@ -350,18 +350,18 @@ body.is-tab-hidden .fab-btn[aria-pressed="true"]::after {
   font-family: var(--font-cover-script);
   font-weight: 400;
   color: var(--gold-script);
-  line-height: 1.08;
+  line-height: 1.04;
   text-shadow: 0 2px 12px rgba(20, 34, 44, 0.24);
   text-wrap: balance;
   margin-bottom: 24px;
 }
 
 .cover-names .name-line {
-  font-size: clamp(2.5rem, 9.5vw, 3.05rem);
+  font-size: clamp(2.65rem, 10vw, 3.25rem);
 }
 
 .cover-names .name-amp {
-  font-size: clamp(1.9rem, 7.5vw, 2.3rem);
+  font-size: clamp(1.95rem, 7.5vw, 2.4rem);
   margin: 4px 0;
 }
 
